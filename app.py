@@ -20,6 +20,8 @@ RESULTS_DIR = os.path.join(HERE, "results")
 def set_background(image_name: str):
     path = os.path.join(HERE, "assets", image_name)
     if not os.path.exists(path):
+        path = os.path.join(HERE, image_name)
+    if not os.path.exists(path):
         return
     ext = os.path.splitext(path)[1].lstrip(".").lower()
     mime = "jpeg" if ext in ("jpg", "jpeg") else ext
